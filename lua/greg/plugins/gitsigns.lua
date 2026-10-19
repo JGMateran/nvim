@@ -41,7 +41,6 @@ require("gitsigns").setup({
     end, { desc = "Reset selected lines" })
 
     map("n", "<leader>hS", gs.stage_buffer, { desc = "Stage entire buffer" })
-    map("n", "<leader>hu", gs.stage_hunk, { desc = "Undo last hunk staging" })
     map("n", "<leader>hR", gs.reset_buffer, { desc = "Reset entire buffer" })
     map("n", "<leader>hp", gs.preview_hunk, { desc = "Preview current hunk" })
     map("n", "<leader>hb", function()

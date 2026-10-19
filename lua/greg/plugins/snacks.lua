@@ -123,12 +123,12 @@ snacks.setup({
   rename = { enabled = true },
   dim = { enabled = true },
   indent = {
-    enable = true,
+    enabled = true,
     indent = {
       char = "┊",
     },
     scope = {
-      enable = true,
+      enabled = true,
       char = "┊",
     },
   },
