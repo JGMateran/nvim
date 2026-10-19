@@ -6,29 +6,46 @@ vim.pack.add({
 require("nvim-treesitter").setup({})
 
 require("nvim-treesitter-textobjects").setup({
-  select = {
-    lookahead = true,
-    keymaps = {
-      ["af"] = "@function.outer",
-      ["if"] = "@function.inner",
-      ["ac"] = "@class.outer",
-      ["ic"] = "@class.inner",
-      ["al"] = "@loop.outer",
-      ["il"] = "@loop.inner",
-      ["ab"] = "@block.outer",
-      ["ib"] = "@block.inner",
-      ["aa"] = "@parameter.inner",
-    },
-  },
-  move = {
-    enable = true,
-    set_jumps = true,
-    goto_next_start = { ["]f"] = "@function.outer", ["]c"] = "@class.outer" },
-    goto_next_end = { ["]F"] = "@function.outer", ["]C"] = "@class.outer" },
-    goto_previous_start = { ["[f"] = "@function.outer", ["[c"] = "@class.outer" },
-    goto_previous_end = { ["[F"] = "@function.outer", ["[C"] = "@class.outer" },
-  },
+  select = { lookahead = true },
+  move = { set_jumps = true },
 })
+
+local select = require("nvim-treesitter-textobjects.select")
+local move = require("nvim-treesitter-textobjects.move")
+
+local select_maps = {
+  ["af"] = "@function.outer",
+  ["if"] = "@function.inner",
+  ["ac"] = "@class.outer",
+  ["ic"] = "@class.inner",
+  ["al"] = "@loop.outer",
+  ["il"] = "@loop.inner",
+  ["ab"] = "@block.outer",
+  ["ib"] = "@block.inner",
+  ["aa"] = "@parameter.inner",
+}
+
+for lhs, query in pairs(select_maps) do
+  vim.keymap.set({ "x", "o" }, lhs, function()
+    select.select_textobject(query, "textobjects")
+  end, { desc = "TS " .. query })
+end
+
+-- ]c/[c quedan para gitsigns (hunks); las clases usan ]k/[k
+local move_maps = {
+  goto_next_start = { ["]f"] = "@function.outer", ["]k"] = "@class.outer" },
+  goto_next_end = { ["]F"] = "@function.outer", ["]K"] = "@class.outer" },
+  goto_previous_start = { ["[f"] = "@function.outer", ["[k"] = "@class.outer" },
+  goto_previous_end = { ["[F"] = "@function.outer", ["[K"] = "@class.outer" },
+}
+
+for fn, maps in pairs(move_maps) do
+  for lhs, query in pairs(maps) do
+    vim.keymap.set({ "n", "x", "o" }, lhs, function()
+      move[fn](query, "textobjects")
+    end, { desc = "TS " .. fn .. " " .. query })
+  end
+end
 
 local parsers = {
   "vue",
