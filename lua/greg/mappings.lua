@@ -34,7 +34,7 @@ vim.keymap.set("v", ">", ">gv", { desc = "Indent right and keep selection" })
 vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
 -- Native Undotree (Neovim 0.12+)
-vim.keymap.set("n", "<leader>u", function()
+vim.keymap.set("n", "<leader>uu", function()
   vim.cmd("packadd nvim.undotree")
   vim.cmd("Undotree")
 end, { desc = "Open native undo interface" })
@@ -46,9 +46,6 @@ vim.keymap.set("n", "<leader>qr", "<cmd>restart<cr>", { desc = "Restart Neovim i
 vim.keymap.set({ "n", "v" }, "gx", function()
   vim.ui.open(vim.fn.expand("<cfile>"))
 end, { desc = "Open file/URL with system handler" })
-
--- Neovim 0.11+: close current floating window
-vim.keymap.set("n", "<leader>fd", "<cmd>fclose<cr>", { desc = "Close floating window" })
 
 -- Neovim 0.12+: paste with auto-indent (:iput)
 vim.keymap.set("n", "<leader>ip", "<cmd>iput<cr>", { desc = "Paste with auto-indent (:iput)" })

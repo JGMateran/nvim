@@ -21,6 +21,6 @@ vim.keymap.set({ "n", "x" }, "gP", "<Plug>(YankyGPutBefore)", { desc = "Put befo
 vim.keymap.set("n", "<C-p>", "<Plug>(YankyPreviousEntry)", { desc = "Cycle to previous yank" })
 vim.keymap.set("n", "<C-n>", "<Plug>(YankyNextEntry)", { desc = "Cycle to next yank" })
 
-vim.keymap.set("n", "<leader>p", function()
+vim.keymap.set("n", "<leader>pp", function()
   Snacks.picker.registers()
 end, { desc = "Open yank history (Snacks)" })

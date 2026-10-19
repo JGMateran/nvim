@@ -114,7 +114,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("n", "gd", function()
       Snacks.picker.lsp_definitions()
     end, "Go to definition")
-    map("n", "gi", function()
+    map("n", "gri", function()
       Snacks.picker.lsp_implementations()
     end, "Go to implementations")
     map("n", "grr", function()
@@ -145,7 +145,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
       vim.lsp.buf.hover({ border = "rounded", max_width = 80, max_height = 30 })
     end, "LSP Hover")
 
-    map({ "n", "i" }, "<C-k>", function()
+    map({ "n", "i" }, "<C-s>", function()
       vim.lsp.buf.signature_help({ border = "rounded" })
     end, "Signature help")
 
