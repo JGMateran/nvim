@@ -12,14 +12,13 @@ local lint_conditions = {
     ".oxlintrc.yml",
     "oxlint.json",
   },
-  biomejs = { "biome.json", "biome.jsonc" },
 }
 
 lint.linters_by_ft = {
-  javascript = { "oxlint", "biomejs" },
-  typescript = { "oxlint", "biomejs" },
-  javascriptreact = { "oxlint", "biomejs" },
-  typescriptreact = { "oxlint", "biomejs" },
+  javascript = { "oxlint" },
+  typescript = { "oxlint" },
+  javascriptreact = { "oxlint" },
+  typescriptreact = { "oxlint" },
 }
 
 local timer = vim.uv.new_timer()
