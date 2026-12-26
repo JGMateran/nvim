@@ -3,6 +3,12 @@ vim.pack.add({
 })
 
 local snacks = require("snacks")
+local icons = require("greg.config").icons
+
+local snacks_kinds = {}
+for k, v in pairs(icons.kinds) do
+  snacks_kinds[k] = v .. " "
+end
 
 snacks.setup({
   input = { enabled = true },
@@ -26,59 +32,17 @@ snacks.setup({
         file = " ",
       },
       git = {
-        added = " ",
-        modified = " ",
-        deleted = " ",
+        added = icons.git.added,
+        modified = icons.git.modified,
+        deleted = icons.git.removed,
         ignored = "◌ ",
         staged = "S ",
         renamed = " ",
         untracked = " ",
         unmerged = " ",
       },
-      diagnostics = {
-        Error = " ",
-        Warn = " ",
-        Hint = " ",
-        Info = " ",
-      },
-      kinds = {
-        Array = " ",
-        Boolean = " ",
-        Class = " ",
-        Color = " ",
-        Constant = " ",
-        Constructor = " ",
-        Copilot = " ",
-        Enum = " ",
-        EnumMember = " ",
-        Event = " ",
-        Field = " ",
-        File = " ",
-        Folder = " ",
-        Function = " ",
-        Interface = " ",
-        Key = " ",
-        Keyword = " ",
-        Method = " ",
-        Module = " ",
-        Namespace = " ",
-        Null = " ",
-        Number = " ",
-        Object = " ",
-        Operator = " ",
-        Package = " ",
-        Property = " ",
-        Reference = " ",
-        Snippet = " ",
-        String = " ",
-        Struct = " ",
-        Text = " ",
-        TypeParameter = " ",
-        Unit = " ",
-        Value = " ",
-        Variable = " ",
-        Supermaven = " ",
-      },
+      diagnostics = icons.diagnostics,
+      kinds = snacks_kinds,
     },
     sources = {
       explorer = {

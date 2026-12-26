@@ -77,7 +77,19 @@ local parsers = {
   "gowork",
 }
 
-require("nvim-treesitter").install(parsers)
+local ts = require("nvim-treesitter")
+local installed = {}
+for _, lang in ipairs(ts.get_installed()) do
+  installed[lang] = true
+end
+
+local missing = vim.tbl_filter(function(lang)
+  return not installed[lang]
+end, parsers)
+
+if #missing > 0 then
+  ts.install(missing)
+end
 
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("UserTreesitter", { clear = true }),

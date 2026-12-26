@@ -28,4 +28,6 @@ require("which-key").add({
   { "<leader>p", group = " Present / Yank" },
   { "<leader>t", group = " Toggle" },
   { "<leader>w", group = " Window" },
+  { "<leader>q", group = " Session / Quit" },
+  { "<leader>i", group = " Insert" },
 })

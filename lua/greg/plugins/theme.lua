@@ -33,6 +33,9 @@ catppuccin.setup({
     return {
       Pmenu = { bg = colors.base, fg = colors.overlay2 },
       PmenuSel = { bg = colors.surface0, style = { "bold" } },
+      PmenuBorder = { link = "FloatBorder" },
+      PmenuShadow = { bg = "NONE" },
+      PmenuShadowThrough = { link = "PmenuShadow" },
 
       NormalFloat = { fg = colors.text, bg = colors.base },
       FloatBorder = { fg = colors.blue, bg = colors.base },

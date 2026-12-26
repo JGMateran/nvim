@@ -28,10 +28,6 @@
       "rev": "b8c23159c0161f4b89196f74ee3a6d02cdc3a955",
       "src": "https://github.com/nvim-lualine/lualine.nvim"
     },
-    "markdown-preview.nvim": {
-      "rev": "a923f5fc5ba36a3b17e289dc35dc17f66d0548ee",
-      "src": "https://github.com/iamcco/markdown-preview.nvim"
-    },
     "mason-lspconfig.nvim": {
       "rev": "155eac5d8609a2f110041f8ac3491664cc126354",
       "src": "https://github.com/mason-org/mason-lspconfig.nvim"

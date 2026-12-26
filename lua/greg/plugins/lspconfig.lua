@@ -47,6 +47,10 @@ mason_tool_installer.setup({
   ensure_installed = vim.list_extend(vim.deepcopy(lsp_servers), tools),
 })
 
+vim.lsp.config("*", {
+  capabilities = require("blink.cmp").get_lsp_capabilities(),
+})
+
 vim.lsp.config("lua_ls", {
   settings = {
     Lua = {
@@ -157,7 +161,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("n", "<space>wr", vim.lsp.buf.remove_workspace_folder, "Remove workspace folder")
 
     map("n", "<leader>cf", function()
-      vim.lsp.buf.format({ async = true })
+      require("conform").format({ async = true, lsp_format = "fallback" })
     end, "Format document")
   end,
 })

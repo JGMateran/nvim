@@ -2,6 +2,7 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
 vim.opt.hlsearch = true
+vim.cmd("packadd nohlsearch")
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 
 -- Line numbers
@@ -48,6 +49,7 @@ vim.opt.winborder = "rounded"
 vim.opt.termguicolors = true
 vim.opt.scrolloff = 8
 
+vim.opt.expandtab = true
 vim.opt.tabstop = 2
 vim.opt.softtabstop = 2
 vim.opt.shiftwidth = 2
@@ -78,9 +80,6 @@ vim.opt.foldtext = ""
 -- Neovim 0.11+: messagesopt configures :messages and the hit-enter prompt
 vim.opt.messagesopt = "hit-enter,history:500,progress:c"
 
--- Neovim 0.10+: forces gx to go through vim.ui.open globally
-vim.g.netrw_browsex_view = "-"
-
 -- Modern Diff UI Settings (Neovim 0.10+ / 0.12+)
 vim.opt.diffopt = {
   "internal",
@@ -95,8 +94,3 @@ vim.opt.diffopt = {
 
 -- Remove the dashed lines "----" in diff filler areas
 vim.opt.fillchars:append({ diff = " " })
-
--- Neovim 0.12+: new highlight groups for the completion popup
-vim.api.nvim_set_hl(0, "PmenuBorder", { link = "FloatBorder" })
-vim.api.nvim_set_hl(0, "PmenuShadow", { bg = "NONE" })
-vim.api.nvim_set_hl(0, "PmenuShadowThrough", { link = "PmenuShadow" })

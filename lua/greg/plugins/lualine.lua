@@ -20,7 +20,7 @@ lualine.setup({
     icons_enabled = true,
     component_separators = { left = "", right = "" },
     section_separators = { left = "", right = "" },
-    disabled_filetypes = { statusline = { "dashboard", "alpha", "neo-tree" } },
+    disabled_filetypes = { statusline = { "snacks_dashboard", "snacks_layout_box" } },
   },
   sections = {
     lualine_a = { { "mode", icon = "" } },

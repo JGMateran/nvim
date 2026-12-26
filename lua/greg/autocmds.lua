@@ -1,11 +1,3 @@
-vim.api.nvim_create_autocmd("TextYankPost", {
-  callback = function()
-    vim.hl.on_yank()
-  end,
-  group = vim.api.nvim_create_augroup("YankHighlight", { clear = true }),
-  pattern = "*",
-})
-
 -- resize splits if window got resized
 vim.api.nvim_create_autocmd({ "VimResized" }, {
   group = vim.api.nvim_create_augroup("ResizeSplit", { clear = true }),
@@ -71,17 +63,5 @@ vim.api.nvim_create_autocmd("FileType", {
   callback = function(event)
     vim.bo[event.buf].buflisted = false
     vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = event.buf, silent = true, desc = "Close window" })
-  end,
-})
-
--- Neovim 0.12+: gx in help buffers opens the online documentation
-vim.api.nvim_create_autocmd("FileType", {
-  group = vim.api.nvim_create_augroup("HelpGotoOnline", { clear = true }),
-  pattern = "help",
-  callback = function(event)
-    vim.keymap.set("n", "gx", function()
-      local word = vim.fn.expand("<cWORD>")
-      vim.ui.open("https://neovim.io/doc/user/" .. word .. ".html")
-    end, { buffer = event.buf, desc = "Open help online" })
   end,
 })

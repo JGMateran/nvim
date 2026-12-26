@@ -6,7 +6,6 @@ vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move selected lines up on
 vim.keymap.set("n", "<leader>d", '"_d', { desc = "Delete without yanking" })
 vim.keymap.set("v", "<leader>d", '"_d', { desc = "Delete without yanking" })
 vim.keymap.set("n", "x", '"_x', { desc = "Delete character without yanking" })
-vim.keymap.set("v", "p", '"_dP', { desc = "Delete selected text without yanking" })
 
 vim.keymap.set("n", "<Up>", "<Nop>")
 vim.keymap.set("n", "<Down>", "<Nop>")
@@ -41,11 +40,6 @@ end, { desc = "Open native undo interface" })
 
 -- Neovim 0.12+ Restart
 vim.keymap.set("n", "<leader>qr", "<cmd>restart<cr>", { desc = "Restart Neovim in place" })
-
--- Neovim 0.11+: gx routes through vim.ui.open (system handler)
-vim.keymap.set({ "n", "v" }, "gx", function()
-  vim.ui.open(vim.fn.expand("<cfile>"))
-end, { desc = "Open file/URL with system handler" })
 
 -- Neovim 0.12+: paste with auto-indent (:iput)
 vim.keymap.set("n", "<leader>ip", "<cmd>iput<cr>", { desc = "Paste with auto-indent (:iput)" })
